@@ -1,0 +1,32 @@
+while true do
+    turtle.select(1)
+    turtle.place()
+
+    turtle.select(2)
+
+    while turtle.place() do
+        sleep(0.1)
+
+        if turtle.getItemCount(2) == 0 then
+            turtle.turnRight()
+
+            if not turtle.suck() then
+                print("No Bonemeal available!")
+                turtle.turnLeft()
+                return
+            end
+
+            turtle.turnLeft()
+            turtle.select(2)
+        end
+    end
+
+    turtle.select(1)
+    turtle.dig()
+
+    turtle.select(3)
+    turtle.dropDown()
+
+    turtle.select(4)
+    turtle.dropDown()
+end
